@@ -1,8 +1,11 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// Exactly one file sits in /input: the test case <id>.in.
-const inName = readdirSync("/input")[0];
-const buf = readFileSync("/input/" + inName);
+// Exactly one file sits in /input: the test case <id>.in. The grader mounts
+// the case there; the process driver names the host directories with env.
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const inName = readdirSync(inputDir)[0];
+const buf = readFileSync(inputDir + "/" + inName);
 
 // Byte-level scan: skip whitespace (space 32, LF 10, CR 13, tab 9, and any
 // other control char), read each optional-minus decimal run in place. No
@@ -47,4 +50,4 @@ while (i < n) {
 
 // Sum stays well inside 2^53, so a plain number adds it exactly.
 const id = inName.replace(/\.[^.]*$/, "");
-writeFileSync("/output/" + id + ".out", count + "\n" + sum + "\n" + mn + "\n" + mx + "\n");
+writeFileSync(outputDir + "/" + id + ".out", count + "\n" + sum + "\n" + mn + "\n" + mx + "\n");
